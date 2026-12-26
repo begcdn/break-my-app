@@ -1,0 +1,23 @@
+{
+  "base": "http://127.0.0.1:4310",
+  "testData": "The example app keeps everything in memory and starts empty.",
+  "users": { "alice": {}, "bob": {} },
+  "setup": [
+    { "name": "Alice signs up", "method": "POST", "path": "/api/signup", "body": { "email": "alice-{{run}}@example.test", "password": "alice-pass-{{run}}" } },
+    { "name": "Bob signs up", "method": "POST", "path": "/api/signup", "body": { "email": "bob-{{run}}@example.test", "password": "bob-pass-{{run}}" } },
+    { "name": "Alice logs in", "as": "alice", "method": "POST", "path": "/api/login", "body": { "email": "alice-{{run}}@example.test", "password": "alice-pass-{{run}}" } },
+    { "name": "Bob logs in", "as": "bob", "method": "POST", "path": "/api/login", "body": { "email": "bob-{{run}}@example.test", "password": "bob-pass-{{run}}" } },
+    { "name": "Alice writes a note", "as": "alice", "method": "POST", "path": "/api/notes", "body": { "text": "read-{{run}}" }, "capture": { "readNote": "id" } },
+    { "name": "Alice writes a note to edit", "as": "alice", "method": "POST", "path": "/api/notes", "body": { "text": "edit-{{run}}" }, "capture": { "editNote": "id" } },
+    { "name": "Alice writes a note to delete", "as": "alice", "method": "POST", "path": "/api/notes", "body": { "text": "delete-{{run}}" }, "capture": { "deleteNote": "id" } }
+  ],
+  "checks": [
+    { "kind": "read", "title": "Read someone else's note", "owner": "alice", "attackers": ["bob", "anon"], "marker": "read-{{run}}", "request": { "path": "/api/notes/{{readNote}}" } },
+    { "kind": "read", "title": "See someone else's notes in the list", "owner": "alice", "attackers": ["bob", "anon"], "marker": "read-{{run}}", "request": { "path": "/api/notes" } },
+    { "kind": "write", "title": "Change someone else's note", "owner": "alice", "attackers": ["bob"], "request": { "method": "PATCH", "path": "/api/notes/{{editNote}}", "body": { "text": "changed-{{run}}" } }, "verify": { "path": "/api/notes/{{editNote}}", "contains": "changed-{{run}}" } },
+    { "kind": "write", "title": "Delete someone else's note", "owner": "alice", "attackers": ["bob"], "request": { "method": "DELETE", "path": "/api/notes/{{deleteNote}}" }, "verify": { "path": "/api/notes/{{deleteNote}}", "missing": "delete-{{run}}" } },
+    { "kind": "read", "title": "Open the admin user list", "attackers": ["bob", "anon"], "marker": "alice-{{run}}@example.test", "request": { "path": "/api/admin/users" } },
+    { "kind": "write", "title": "Make yourself an admin", "owner": "bob", "attackers": ["bob"], "request": { "method": "PATCH", "path": "/api/me", "body": { "role": "admin" } }, "verify": { "path": "/api/me", "contains": "\"role\":\"admin\"" } },
+    { "kind": "limit", "title": "Guess passwords without being slowed down", "times": 20, "request": { "method": "POST", "path": "/api/login", "body": { "email": "alice-{{run}}@example.test", "password": "wrong" } } }
+  ]
+}

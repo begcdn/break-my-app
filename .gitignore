@@ -1,0 +1,4 @@
+.break-my-app/
+.env
+node_modules/
+.DS_Store
