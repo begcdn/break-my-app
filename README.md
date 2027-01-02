@@ -54,7 +54,7 @@ It needs a copy of your app running on your computer with test data. If your app
 
 Some AI models refuse security checks or flag the session, even when it's your own app. If that happens, you can run this skill with an uncensored model.
 
-We make [Veil](https://veil-brume.pages.dev), which gives you access to uncensored models. [Set it up in OpenCode](docs/veil.md), or use any other model you like. The skill works the same way.
+We make [Veil](https://veil.brumeresearch.com), which gives you access to uncensored models. [Set it up in OpenCode](docs/veil.md), or use any other model you like. The skill works the same way.
 
 ## What it can't do
 

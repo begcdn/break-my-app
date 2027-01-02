@@ -1,7 +1,7 @@
 # Use Break my app with Veil in OpenCode
 
 1. Install [OpenCode](https://opencode.ai).
-2. Create a key in [Veil](https://veil-brume.pages.dev) under API keys. An API credits key uses your credits. A plan key uses your Pro or Max limits.
+2. Create a key in [Veil](https://veil.brumeresearch.com) under API keys. An API credits key uses your credits. A plan key uses your Pro or Max limits.
 3. In the terminal you'll run OpenCode from, set the key:
 
    ```bash
@@ -21,7 +21,7 @@
          "npm": "@ai-sdk/openai-compatible",
          "name": "Veil",
          "options": {
-           "baseURL": "https://veil-brume.pages.dev/v1",
+           "baseURL": "https://api.brumeresearch.com/v1",
            "apiKey": "{env:VEIL_KEY}"
          },
          "models": {
